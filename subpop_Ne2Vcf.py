@@ -138,10 +138,12 @@ for i in range(1,(num_sim + 1)):
     awk_command = f'''awk 'BEGIN{{OFS="\\t"}} /^#/ {{print $0; next}} {{ $2 = $2 + 1; print }}' {pre_output_vcf} > {output_vcf}'''
     rm_arg = [pre_output_vcf]
     bgzip_command = f'bgzip -f {output_vcf} > {output_vcfgz}'
+    tabix_command = f'tabix -p vcf {output_vcfgz}'
 
     subprocess.run(awk_command,shell=True, check=True)
     subprocess.run(['rm'] + rm_arg)
     subprocess.run(bgzip_command,shell=True, check=True)
+    subprocess.run(tabix_command,shell=True, check=True)
 
     seed_set_out.append([i, ts_seed,mts_seed])
     seed_set_df = pd.DataFrame(seed_set_out, columns=["run_id", "ts_seed", "mts_seed"])
