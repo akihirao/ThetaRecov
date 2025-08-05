@@ -1,4 +1,4 @@
-# growth_Ne2Vcf.py
+# constant_Ne2Vcf.py
 # generation of vcf(s) based on standard neutral model
 
 import msprime
@@ -12,15 +12,15 @@ import subprocess
 import random
 
 
-
 # set number of simulations
-num_sim = 3
+num_sim = 1
 
+# set header of output files
+output_header = "growth_sim"
 
 # -----------------------------------------
 # set parameters for demographic modelling
-# population growth model
-sample_size = 100
+# standard neutral model
 sequence_length = int(1e7)
 mutation_rate = 1e-8
 recombination_rate = 1e-8
@@ -28,14 +28,13 @@ Ne = 10000
 theta = 4 * Ne * mutation_rate
 growth_rate = 1e-3
 
+sample_size = 100
+sample_sizes = {'pop_0': sample_size}
 # -----------------------------------------
 
 
 # -----------------------------------------
 # generate demography object
-population_sizes = {'pop_0': Ne}
-sample_sizes = {'pop_0': sample_size}
-                
 demography = msprime.Demography()
 
 demography.add_population(
@@ -51,7 +50,6 @@ demography.add_population(
 seed_set_out = []
 for i in range(1,(num_sim + 1)):
 
-    output_header = "growth_pop"
     pre_output_vcf = output_header + str(i) + ".raw.vcf"
     output_vcf = output_header + str(i) + ".vcf"
     output_vcfgz = output_header + str(i) + ".vcf.gz"

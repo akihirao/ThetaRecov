@@ -1,0 +1,13 @@
+source	target	migration_rate
+pop_0	pop_1	0.005
+pop_1	pop_0	0.005
+pop_0	pop_2	0.005
+pop_2	pop_0	0.005
+pop_0	pop_3	0.005
+pop_3	pop_0	0.005
+pop_1	pop_2	0.005
+pop_2	pop_1	0.005
+pop_1	pop_3	0.005
+pop_3	pop_1	0.005
+pop_2	pop_3	0.005
+pop_3	pop_2	0.005
