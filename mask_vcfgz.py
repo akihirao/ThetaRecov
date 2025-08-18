@@ -36,26 +36,7 @@ def introduce_missing_genotypes(input_vcf, output_vcf, missing_rate=0.1, seed=No
 # 使用例
 
 
-seed = 42  # 再現性のための乱数シード
-
-introduce_missing_genotypes(
-    "subpop_sim1.vcf.gz",
-    "subpop_sim1.miss10.vcf", 
-    missing_rate = 0.1, 
-    seed= 42)
-
-introduce_missing_genotypes(
-    "subpop_sim1.vcf.gz",
-    "subpop_sim1.miss20.vcf", 
-    missing_rate = 0.2, 
-    seed= 42)
-
-introduce_missing_genotypes(
-    "subpop_sim1.vcf.gz",
-    "subpop_sim1.miss60.vcf", 
-    missing_rate = 0.6, 
-    seed= 42)
- 
+#seed = 42  #　set seed
 
 introduce_missing_genotypes(
     "constant_sim1.vcf.gz",
@@ -91,5 +72,24 @@ introduce_missing_genotypes(
 introduce_missing_genotypes(
     "growth_sim1.vcf",
     "growth_sim1.miss60.vcf", 
+    missing_rate = 0.6, 
+    seed= 42)
+
+
+introduce_missing_genotypes(
+    "shrinkage_sim1.vcf.gz",
+    "shrinkage_sim1.miss10.vcf", 
+    missing_rate = 0.1, 
+    seed= 42)
+
+introduce_missing_genotypes(
+    "shrinkage_sim1.vcf.gz",
+    "shrinkage_sim1.miss20.vcf", 
+    missing_rate = 0.2, 
+    seed= 42)
+
+introduce_missing_genotypes(
+    "shrinkage_sim1.vcf.gz",
+    "shrinkage_sim1.miss60.vcf", 
     missing_rate = 0.6, 
     seed= 42)
